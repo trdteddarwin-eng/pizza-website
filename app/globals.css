@@ -1,26 +1,212 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-cream: #F5F0E8;
+  --color-cream-dark: #EDE7DB;
+  --color-olive: #2D3319;
+  --color-red: #D94F3B;
+  --color-red-deep: #B83A2A;
+  --color-gold: #C8A951;
+  --color-gold-light: #D4BA6A;
+  --color-dark-olive: #1A1F0E;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-clash);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-olive);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* ── Film grain overlay ── */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ── Stroke text for ticker ── */
+.stroke-text {
+  -webkit-text-stroke: 2px var(--color-olive);
+  color: transparent;
+}
+
+.stroke-text-cream {
+  -webkit-text-stroke: 1.5px var(--color-cream);
+  color: transparent;
+}
+
+/* ── Dotted leader (for menu prices) ── */
+.dotted-leader {
+  flex: 1;
+  border-bottom: 2px dotted rgba(45, 51, 25, 0.2);
+  margin: 0 12px;
+  position: relative;
+  top: -4px;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--color-red);
+  color: var(--color-cream);
+}
+
+/* ── Scrollbar ── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Smooth image reveal ── */
+.img-reveal {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.img-reveal.revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ── Gold shimmer on hover ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--color-gold) 0%,
+    var(--color-gold-light) 40%,
+    #E8D48B 50%,
+    var(--color-gold-light) 60%,
+    var(--color-gold) 100%
+  );
+  background-size: 200% 100%;
+}
+.gold-shimmer:hover {
+  animation: shimmer 1.5s ease-in-out;
+}
+
+/* ── Horizontal rule with diamond ── */
+.hr-diamond {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hr-diamond::before,
+.hr-diamond::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.2;
+}
+
+/* ── Editorial image border ── */
+.img-editorial {
+  box-shadow: inset 0 0 0 1px rgba(200, 169, 81, 0.15);
+}
+
+/* ── Number badge ── */
+.num-badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* ── 3D perspective container ── */
+.perspective {
+  perspective: 1200px;
+}
+
+/* ── Gold glow on hover ── */
+.card-glow {
+  transition: box-shadow 0.5s ease, transform 0.5s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 8px 40px -8px rgba(200, 169, 81, 0.25),
+              0 0 0 1px rgba(200, 169, 81, 0.15);
+  transform: translateY(-4px);
+}
+
+/* ── Scroll progress bar ── */
+.scroll-progress {
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--color-red), var(--color-gold));
+}
+
+/* ── Text gradient shimmer ── */
+@keyframes textShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    120deg,
+    var(--color-gold) 0%,
+    var(--color-gold-light) 30%,
+    #E8D48B 50%,
+    var(--color-gold-light) 70%,
+    var(--color-gold) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 4s ease-in-out infinite;
+}
+
+/* ── Hover line sweep (for menu items) ── */
+.hover-line-sweep {
+  position: relative;
+}
+.hover-line-sweep::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.hover-line-sweep:hover::after {
+  width: 100%;
+}
+
+/* ── Breathing glow for floating elements ── */
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.15); }
+}
+.breathe {
+  animation: breathe 3s ease-in-out infinite;
 }
