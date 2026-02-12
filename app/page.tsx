@@ -3,11 +3,11 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Ticker } from "@/components/Ticker";
+import { BrandBar } from "@/components/BrandBar";
 import { MenuSection } from "@/components/MenuSection";
 import { Locations } from "@/components/Locations";
 import { AboutUs } from "@/components/AboutUs";
-import { PizzaClub } from "@/components/PizzaClub";
+
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
@@ -28,11 +28,10 @@ export default function Home() {
       />
       <Navbar />
       <Hero />
-      <Ticker />
+      <BrandBar />
       <MenuSection />
       <Locations />
       <AboutUs />
-      <PizzaClub />
       <Footer />
       <WhatsAppButton />
     </main>

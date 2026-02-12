@@ -15,7 +15,6 @@ const NAV_LINKS = [
   { label: "Menú", href: "/menu" },
   { label: "Ubicaciones", anchor: "#ubicaciones" },
   { label: "Nosotros", anchor: "#nosotros" },
-  { label: "Pizza Club", anchor: "#pizza-club" },
 ];
 
 export function Navbar() {
